@@ -1,0 +1,167 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uy haqida batafsil — UyTop Home Finder</title>
+  <meta name="description" content="Uyning suratlari, xususiyatlari, ipoteka kalkulyatori va koʻrishga yozilish sahifasi.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body data-page="detail">
+
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <span>Barcha uylar hujjatlari tekshirilgan • Vositasiz va shaffof narxlar</span>
+      <span class="topbar-contact">Maslahat: <a href="tel:+998712008899">+998 (71) 200-88-99</a> • Har kuni 09:00 – 21:00</span>
+    </div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-bar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5"/>
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>
+            <path d="M9.5 21v-6h5v6"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>UyTop</strong>
+          <small>HOME FINDER</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Asosiy navigatsiya">
+        <a href="index.html">Bosh sahifa</a>
+        <a href="uylar.html" class="active">Uylar</a>
+        <a href="hududlar.html">Hududlar</a>
+        <a href="aloqa.html">Aloqa</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="currency-switch" role="group" aria-label="Valyuta tanlash">
+          <button type="button" class="curr-btn active" data-curr="USD">$ USD</button>
+          <button type="button" class="curr-btn" data-curr="UZS">soʻm</button>
+        </div>
+
+        <button type="button" class="icon-pill" id="openSavedBtn" aria-label="Saqlangan uylar">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z"/>
+          </svg>
+          <span class="pill-label">Saqlangan</span>
+          <b class="count-badge" id="savedCount">0</b>
+        </button>
+
+        <button type="button" class="visit-btn" id="openVisitsBtn" aria-label="Koʻrish jadvali">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="3"/>
+            <path d="M16 2v4M8 2v4M3 10h18"/>
+          </svg>
+          <span>Koʻrishlar</span>
+          <b class="visit-badge" id="visitCount">0</b>
+        </button>
+
+        <div id="headerAuthSlot"></div>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menyu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav-drawer" id="mobileNavDrawer">
+      <div class="mobile-nav-links">
+        <a href="index.html">Bosh sahifa</a>
+        <a href="uylar.html" class="active">Uylar katalogi</a>
+        <a href="hududlar.html">Hududlar</a>
+        <a href="aloqa.html">Aloqa</a>
+        <a href="profile.html">Shaxsiy kabinet</a>
+        <a href="login.html">Tizimga kirish</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero" style="padding: 24px 0;">
+    <div class="wrap">
+      <div class="breadcrumb" style="margin-bottom: 0;">
+        <a href="index.html">Bosh sahifa</a>
+        <span>/</span>
+        <a href="uylar.html">Uylar katalogi</a>
+        <span>/</span>
+        <span id="detailCrumbTitle">Uy haqida batafsil</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="section" style="padding-top: 38px;">
+    <div class="wrap" id="detailRoot"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <strong>UyTop</strong>
+        <p>Oʻzbekistondagi zamonaviy va sodda Home Finder platformasi.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Bosh sahifa</a>
+        <a href="uylar.html">Uylar</a>
+        <a href="hududlar.html">Hududlar</a>
+        <a href="aloqa.html">Bogʻlanish</a>
+        <a href="profile.html">Kabinet</a>
+      </div>
+      <div class="footer-copy">© 2026 UyTop Home Finder. Barcha huquqlar himoyalangan.</div>
+    </div>
+  </footer>
+
+  <!-- SAQLANGAN UYLAR DRAWER -->
+  <div class="drawer-shade" id="savedShade"></div>
+  <aside class="side-drawer" id="savedDrawer" aria-label="Saqlangan uylar" aria-hidden="true">
+    <div class="drawer-head">
+      <h3>Saqlangan uylar</h3>
+      <button type="button" class="close-btn" id="closeSavedBtn" aria-label="Yopish">✕</button>
+    </div>
+    <div class="drawer-body" id="savedList"></div>
+    <div class="drawer-foot">
+      <button type="button" class="btn-dark full" id="viewAllCatalogBtn">Barcha uylarga oʻtish</button>
+    </div>
+  </aside>
+
+  <!-- KO'RISHGA YOZILISH DRAWER -->
+  <div class="drawer-shade" id="visitsShade"></div>
+  <aside class="side-drawer" id="visitsDrawer" aria-label="Koʻrish jadvali" aria-hidden="true">
+    <div class="drawer-head">
+      <h3>Koʻrishga yozilish</h3>
+      <button type="button" class="close-btn" id="closeVisitsBtn" aria-label="Yopish">✕</button>
+    </div>
+    <div class="drawer-body" id="visitsList"></div>
+    <div class="drawer-foot" id="visitsFooter">
+      <form class="visit-booking-form" id="visitBookingForm">
+        <input type="text" id="visitName" placeholder="Ismingiz" required>
+        <input type="tel" id="visitPhone" placeholder="Telefon: +998 90 ..." required>
+        <select id="visitTime" aria-label="Qulay vaqt">
+          <option value="Ertaga, 10:00 – 13:00">Ertaga, 10:00 – 13:00</option>
+          <option value="Ertaga, 14:00 – 18:00">Ertaga, 14:00 – 18:00</option>
+          <option value="Dam olish kuni, 11:00">Dam olish kuni, 11:00</option>
+          <option value="Online video-koʻrik">Online video-koʻrik</option>
+        </select>
+        <button type="submit" class="btn-primary full">Tasdiqlash va yuborish</button>
+      </form>
+      <div class="form-feedback dark-text" id="visitFeedback" role="status"></div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="{% static 'script.js' %}"></script>
+  <script src="{% static 'animations.js' %}"></script>
+</body>
+</html>
